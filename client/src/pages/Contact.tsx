@@ -18,6 +18,7 @@ import { useState } from "react";
 
 export default function Contact() {
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   
   const form = useForm<Enquiry>({
     resolver: zodResolver(enquirySchema),
@@ -29,15 +30,24 @@ export default function Contact() {
   });
 
   const onSubmit = async (data: Enquiry) => {
-    console.log("Form submitted:", data);
-    // Will connect to backend in integration phase
-    setIsSubmitted(true);
-    form.reset();
-    
-    // Reset success message after 5 seconds
-    setTimeout(() => {
-      setIsSubmitted(false);
-    }, 5000);
+    setIsSubmitting(true);
+    try {
+      const response = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      
+      if (response.ok) {
+        setIsSubmitted(true);
+        form.reset();
+        setTimeout(() => setIsSubmitted(false), 5000);
+      }
+    } catch (error) {
+      console.error("Error submitting enquiry:", error);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleCall = () => {
@@ -49,17 +59,20 @@ export default function Contact() {
   };
 
   return (
-    <div className="pb-20">
-      <div className="max-w-2xl mx-auto px-4 py-8">
-        <div className="mb-8">
-          <h1 className="text-2xl md:text-3xl font-semibold mb-2" data-testid="text-page-title">
+    <div className="pb-20 bg-background">
+      {/* Header */}
+      <div className="border-b border-border bg-gradient-to-b from-primary/5 to-background">
+        <div className="max-w-2xl mx-auto px-4 py-6">
+          <h1 className="text-2xl font-bold mb-1" data-testid="text-page-title">
             Get in Touch
           </h1>
-          <p className="text-base text-muted-foreground leading-relaxed">
+          <p className="text-sm text-muted-foreground">
             Send us a message or contact us directly
           </p>
         </div>
+      </div>
 
+      <div className="max-w-2xl mx-auto px-4 py-6">
         {/* Quick Contact Buttons */}
         <div className="grid grid-cols-2 gap-4 mb-8">
           <Button
@@ -189,9 +202,10 @@ export default function Contact() {
                   <Button
                     type="submit"
                     className="w-full min-h-12"
+                    disabled={isSubmitting}
                     data-testid="button-submit"
                   >
-                    Send Message
+                    {isSubmitting ? "Sending..." : "Send Message"}
                   </Button>
 
                   <p className="text-xs text-center text-muted-foreground">

@@ -22,21 +22,25 @@ const trustPoints = [
 
 export default function About() {
   return (
-    <div className="pb-20">
-      <div className="max-w-2xl mx-auto px-4 py-8">
-        <div className="mb-8">
-          <div className="flex items-start justify-between mb-4">
+    <div className="pb-20 bg-background">
+      {/* Header */}
+      <div className="border-b border-border bg-gradient-to-b from-primary/5 to-background">
+        <div className="max-w-2xl mx-auto px-4 py-6">
+          <div className="flex items-start justify-between">
             <div className="flex-1">
-              <h1 className="text-2xl md:text-3xl font-semibold mb-2" data-testid="text-page-title">
+              <h1 className="text-2xl font-bold mb-1" data-testid="text-page-title">
                 About Us
               </h1>
-              <p className="text-base text-muted-foreground leading-relaxed">
-                Professional services built on trust, expertise, and results
+              <p className="text-sm text-muted-foreground">
+                Professional services built on trust and expertise
               </p>
             </div>
             <ThemeToggle />
           </div>
         </div>
+      </div>
+
+      <div className="max-w-2xl mx-auto px-4 py-6">
 
         {/* Introduction */}
         <Card className="p-6 mb-8">

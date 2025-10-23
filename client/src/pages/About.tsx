@@ -145,6 +145,15 @@ export default function About() {
           <p className="text-xs text-muted-foreground mt-2">
             All consultations are confidential and professional
           </p>
+          <p className="text-xs text-muted-foreground mt-3">
+            <a 
+              href="/privacy" 
+              className="text-primary hover-elevate px-2 py-1 rounded inline-block"
+              data-testid="link-privacy-policy"
+            >
+              Privacy Policy
+            </a>
+          </p>
         </div>
       </div>
     </div>

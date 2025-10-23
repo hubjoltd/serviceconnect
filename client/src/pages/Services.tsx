@@ -1,17 +1,22 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Scale, Briefcase, Users, Check, ArrowRight } from "lucide-react";
+import { Scale, Briefcase, Users, Check, ArrowRight, Calendar, Clock } from "lucide-react";
 import { Link } from "wouter";
+import legalImage from "@assets/stock_images/professional_lawyer__46e6545a.jpg";
+import consultingImage from "@assets/stock_images/business_consulting__49ecc047.jpg";
+import coachingImage from "@assets/stock_images/professional_coachin_96e45685.jpg";
 
 const services = [
   {
     icon: Scale,
     title: "Legal Consultation",
-    price: "$200/session",
+    price: "₹15,000/session",
     duration: "1 hour initial consultation",
     description: "Professional legal advice for individuals and businesses. Navigate complex legal matters with expert guidance.",
     borderColor: "border-l-blue-500",
     bgColor: "bg-blue-50 dark:bg-blue-950/20",
+    image: legalImage,
+    nextAvailable: "Today, 2:00 PM",
     features: [
       "Contract review and drafting",
       "Business formation guidance",
@@ -22,11 +27,13 @@ const services = [
   {
     icon: Briefcase,
     title: "Business Consulting",
-    price: "$150/hour",
+    price: "₹12,000/hour",
     duration: "Flexible packages available",
     description: "Strategic business consulting to accelerate growth and optimize operations for sustainable success.",
     borderColor: "border-l-purple-500",
     bgColor: "bg-purple-50 dark:bg-purple-950/20",
+    image: consultingImage,
+    nextAvailable: "Tomorrow, 10:00 AM",
     features: [
       "Business strategy development",
       "Market analysis and research",
@@ -37,11 +44,13 @@ const services = [
   {
     icon: Users,
     title: "Professional Coaching",
-    price: "$100/session",
+    price: "₹8,000/session",
     duration: "45-60 minute sessions",
     description: "Personalized coaching for career advancement and personal development. Unlock your full potential.",
     borderColor: "border-l-green-500",
     bgColor: "bg-green-50 dark:bg-green-950/20",
+    image: coachingImage,
+    nextAvailable: "Wed, 4:00 PM",
     features: [
       "Career transition support",
       "Leadership development",
@@ -68,7 +77,7 @@ export default function Services() {
 
       {/* Services List */}
       <div className="max-w-2xl mx-auto px-4 py-6">
-        <div className="space-y-4">
+        <div className="space-y-6">
           {services.map((service, index) => {
             const Icon = service.icon;
             return (
@@ -77,6 +86,15 @@ export default function Services() {
                 className={`border-l-4 ${service.borderColor} overflow-hidden`}
                 data-testid={`card-service-detail-${index}`}
               >
+                {/* Image */}
+                <div className="relative h-56 overflow-hidden">
+                  <img 
+                    src={service.image} 
+                    alt={service.title}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+
                 <div className={`${service.bgColor}`}>
                   {/* Header */}
                   <div className="p-4 border-b border-border/50">
@@ -86,9 +104,15 @@ export default function Services() {
                       </div>
                       
                       <div className="flex-1">
-                        <h2 className="text-xl font-semibold mb-1">
+                        <h2 className="text-xl font-semibold mb-2">
                           {service.title}
                         </h2>
+                        <div className="flex items-center gap-2 mb-2">
+                          <Clock className="w-3.5 h-3.5 text-muted-foreground" />
+                          <span className="text-xs text-muted-foreground">
+                            Next: {service.nextAvailable}
+                          </span>
+                        </div>
                         <div className="flex flex-wrap items-center gap-2 text-sm">
                           <span className="font-semibold text-primary" data-testid={`text-price-detail-${index}`}>
                             {service.price}

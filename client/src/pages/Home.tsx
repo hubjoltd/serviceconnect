@@ -1,35 +1,47 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Scale, Briefcase, Users, ArrowRight, Phone, MessageCircle } from "lucide-react";
+import { Scale, Briefcase, Users, ArrowRight, Phone, MessageCircle, Calendar, Clock } from "lucide-react";
 import { Link } from "wouter";
+import legalImage from "@assets/stock_images/professional_lawyer__46e6545a.jpg";
+import consultingImage from "@assets/stock_images/business_consulting__49ecc047.jpg";
+import coachingImage from "@assets/stock_images/professional_coachin_96e45685.jpg";
 
 const featuredServices = [
   {
     icon: Scale,
     title: "Legal Consultation",
-    price: "$200/session",
+    price: "₹15,000/session",
     duration: "1 hour",
     description: "Expert legal advice for your business and personal matters",
     borderColor: "border-l-blue-500",
     bgColor: "bg-blue-50 dark:bg-blue-950/20",
+    image: legalImage,
+    nextAvailable: "Today, 2:00 PM",
+    date: "Mon, Jan 22",
   },
   {
     icon: Briefcase,
     title: "Business Strategy",
-    price: "$150/hour",
+    price: "₹12,000/hour",
     duration: "Flexible",
     description: "Strategic planning and growth consulting for your business",
     borderColor: "border-l-purple-500",
     bgColor: "bg-purple-50 dark:bg-purple-950/20",
+    image: consultingImage,
+    nextAvailable: "Tomorrow, 10:00 AM",
+    date: "Tue, Jan 23",
   },
   {
     icon: Users,
     title: "Professional Coaching",
-    price: "$100/session",
+    price: "₹8,000/session",
     duration: "45-60 min",
     description: "Career development and personal growth coaching",
     borderColor: "border-l-green-500",
     bgColor: "bg-green-50 dark:bg-green-950/20",
+    image: coachingImage,
+    nextAvailable: "Wed, 4:00 PM",
+    date: "Wed, Jan 24",
   },
 ];
 
@@ -88,7 +100,7 @@ export default function Home() {
           </Link>
         </div>
 
-        <div className="space-y-3">
+        <div className="space-y-6">
           {featuredServices.map((service, index) => {
             const Icon = service.icon;
             return (
@@ -97,20 +109,43 @@ export default function Home() {
                   className={`border-l-4 ${service.borderColor} hover-elevate active-elevate-2 overflow-hidden`}
                   data-testid={`card-service-${index}`}
                 >
+                  {/* Image */}
+                  <div className="relative h-48 overflow-hidden">
+                    <img 
+                      src={service.image} 
+                      alt={service.title}
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute top-3 right-3 bg-background/95 backdrop-blur-sm rounded-lg px-3 py-1.5 shadow-lg">
+                      <div className="flex items-center gap-1.5">
+                        <Calendar className="w-3.5 h-3.5 text-primary" />
+                        <span className="text-xs font-medium">{service.date}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Content */}
                   <div className={`p-4 ${service.bgColor}`}>
                     <div className="flex items-start gap-3">
-                      <div className="w-10 h-10 rounded-lg bg-background/80 flex items-center justify-center flex-shrink-0 mt-1">
-                        <Icon className="w-5 h-5 text-foreground" />
+                      <div className="w-11 h-11 rounded-lg bg-background/80 flex items-center justify-center flex-shrink-0">
+                        <Icon className="w-6 h-6 text-foreground" />
                       </div>
                       
                       <div className="flex-1 min-w-0">
-                        <div className="flex items-start justify-between gap-2 mb-1">
+                        <div className="flex items-start justify-between gap-2 mb-2">
                           <h3 className="text-lg font-semibold">{service.title}</h3>
                           <ArrowRight className="w-5 h-5 text-muted-foreground flex-shrink-0 mt-0.5" />
                         </div>
                         
-                        <div className="flex items-center gap-3 mb-2">
-                          <span className="text-sm font-medium text-primary" data-testid={`text-price-${index}`}>
+                        <div className="flex items-center gap-2 mb-2">
+                          <Clock className="w-3.5 h-3.5 text-muted-foreground" />
+                          <span className="text-xs text-muted-foreground">
+                            Next: {service.nextAvailable}
+                          </span>
+                        </div>
+                        
+                        <div className="flex items-center gap-3 mb-3">
+                          <span className="text-base font-semibold text-primary" data-testid={`text-price-${index}`}>
                             {service.price}
                           </span>
                           <span className="text-xs text-muted-foreground">

@@ -2,7 +2,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Phone, MessageCircle, Clock, Mail, CheckCircle } from "lucide-react";
+import { Phone, MessageCircle, Clock, Mail, CheckCircle, AlertCircle } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { enquirySchema, type Enquiry } from "@shared/schema";
@@ -19,6 +19,7 @@ import { useState } from "react";
 export default function Contact() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   
   const form = useForm<Enquiry>({
     resolver: zodResolver(enquirySchema),
@@ -31,6 +32,7 @@ export default function Contact() {
 
   const onSubmit = async (data: Enquiry) => {
     setIsSubmitting(true);
+    setError(null);
     try {
       const response = await fetch("/api/enquiry", {
         method: "POST",
@@ -42,9 +44,12 @@ export default function Contact() {
         setIsSubmitted(true);
         form.reset();
         setTimeout(() => setIsSubmitted(false), 5000);
+      } else {
+        const errorData = await response.json().catch(() => ({ message: "Failed to send message" }));
+        setError(errorData.message || "Failed to send message. Please try again.");
       }
     } catch (error) {
-      console.error("Error submitting enquiry:", error);
+      setError("Network error. Please check your connection and try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -138,6 +143,18 @@ export default function Contact() {
                   </p>
                 </div>
               </div>
+
+              {error && (
+                <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-4 mb-6" data-testid="error-message">
+                  <div className="flex items-start gap-3">
+                    <AlertCircle className="w-5 h-5 text-destructive flex-shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-sm font-medium text-destructive mb-1">Error</p>
+                      <p className="text-xs text-destructive/80">{error}</p>
+                    </div>
+                  </div>
+                </div>
+              )}
 
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">

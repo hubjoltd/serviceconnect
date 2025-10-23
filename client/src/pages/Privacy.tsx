@@ -1,5 +1,5 @@
 import { Card } from "@/components/ui/card";
-import { Shield, Lock, Eye, Server, Mail, FileText } from "lucide-react";
+import { Shield, Lock, Eye, Server, Mail, FileText, UserX } from "lucide-react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 
@@ -19,6 +19,27 @@ export default function Privacy() {
       </div>
 
       <div className="max-w-2xl mx-auto px-4 py-6">
+        {/* No Data Collection Notice */}
+        <Card className="p-6 mb-6 bg-success/10 border-success/30">
+          <div className="flex items-start gap-3">
+            <Shield className="w-7 h-7 text-success flex-shrink-0 mt-1" />
+            <div>
+              <h2 className="text-xl font-bold mb-2 text-success">No Data Collection Policy</h2>
+              <p className="text-sm leading-relaxed font-medium mb-3">
+                This application does NOT collect, store, or track any personal data from users 
+                of any age, including children.
+              </p>
+              <ul className="space-y-1.5 text-sm leading-relaxed">
+                <li>✓ No automatic data collection</li>
+                <li>✓ No cookies or tracking</li>
+                <li>✓ No database storage</li>
+                <li>✓ No analytics or advertising</li>
+                <li>✓ Safe for all ages including children</li>
+              </ul>
+            </div>
+          </div>
+        </Card>
+
         {/* Introduction */}
         <Card className="p-6 mb-6 bg-primary/5 border-primary/20">
           <div className="flex items-start gap-3 mb-3">
@@ -42,28 +63,45 @@ export default function Privacy() {
           </div>
           
           <div className="space-y-4">
+            <div className="bg-muted/30 p-4 rounded-lg">
+              <p className="text-sm font-semibold mb-2">
+                NO DATA COLLECTION: This app does not automatically collect any personal information.
+              </p>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                We do not collect any information from users browsing the app. No data is collected 
+                from children or adults just by using the app.
+              </p>
+            </div>
+
             <div>
-              <h3 className="font-medium mb-2">Contact Enquiries</h3>
+              <h3 className="font-medium mb-2">Voluntary Contact Enquiries Only</h3>
               <p className="text-sm text-muted-foreground leading-relaxed mb-2">
-                When you submit an enquiry through our contact form, we collect:
+                If you choose to submit an enquiry through our contact form, you voluntarily provide:
               </p>
               <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground ml-4">
                 <li>Your name (required)</li>
                 <li>Your email address (optional)</li>
                 <li>Your message or enquiry (required)</li>
               </ul>
+              <p className="text-sm text-muted-foreground leading-relaxed mt-2">
+                <strong>Important:</strong> This information is NOT stored in any database. It is only 
+                used to respond to your enquiry.
+              </p>
             </div>
 
             <div>
-              <h3 className="font-medium mb-2">Automatically Collected Information</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                We do NOT collect any automatic information such as:
+              <h3 className="font-medium mb-2">What We DO NOT Collect</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-2">
+                We do NOT collect any of the following from anyone, including children:
               </p>
               <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground ml-4">
                 <li>Device information or identifiers</li>
                 <li>IP addresses or location data</li>
                 <li>Usage analytics or tracking data</li>
                 <li>Cookies or similar technologies</li>
+                <li>Photos, audio, or video</li>
+                <li>Contacts or phone information</li>
+                <li>Any data automatically or in the background</li>
               </ul>
             </div>
           </div>
@@ -156,14 +194,46 @@ export default function Privacy() {
         </Card>
 
         {/* Children's Privacy */}
-        <Card className="p-6 mb-6">
-          <h2 className="text-xl font-semibold mb-3">Children's Privacy</h2>
+        <Card className="p-6 mb-6 bg-success/5 border-success/20">
+          <div className="flex items-start gap-3 mb-3">
+            <Shield className="w-6 h-6 text-success flex-shrink-0 mt-1" />
+            <h2 className="text-xl font-semibold">Children's Privacy</h2>
+          </div>
           
-          <p className="text-sm text-muted-foreground leading-relaxed">
-            Our services are not directed to individuals under the age of 18. We do not 
-            knowingly collect personal information from children. If you believe we have 
-            inadvertently collected information from a child, please contact us immediately.
-          </p>
+          <div className="space-y-3">
+            <div className="bg-success/10 p-4 rounded-lg">
+              <p className="text-sm font-bold mb-2">
+                NO DATA COLLECTION FROM CHILDREN
+              </p>
+              <p className="text-sm leading-relaxed">
+                This application does NOT collect, store, or track ANY personal information from 
+                children under the age of 13 (or any other age). The app does not collect data 
+                from children or adults.
+              </p>
+            </div>
+
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Our services are intended for adults seeking professional services. While the app 
+              is safe for all ages to browse, we do not direct any services to children under 18.
+            </p>
+
+            <div className="space-y-2">
+              <p className="text-sm font-medium">Child Safety Commitment:</p>
+              <ul className="list-disc list-inside space-y-1.5 text-sm text-muted-foreground ml-4">
+                <li>No automatic data collection from anyone, including children</li>
+                <li>No tracking, cookies, or analytics that would collect child information</li>
+                <li>No database storage of any user information including children's data</li>
+                <li>No third-party services that could collect information from children</li>
+                <li>No advertising or behavioral tracking</li>
+                <li>Contact form is intended for adults only - we do not knowingly accept enquiries from children</li>
+              </ul>
+            </div>
+
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              If you believe we have inadvertently received information from a child under 13, 
+              please contact us immediately and we will delete it from our email records.
+            </p>
+          </div>
         </Card>
 
         {/* Changes to Policy */}

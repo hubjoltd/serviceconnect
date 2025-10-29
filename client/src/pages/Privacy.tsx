@@ -19,34 +19,6 @@ export default function Privacy() {
       </div>
 
       <div className="max-w-3xl mx-auto px-4 py-6 space-y-6">
-        {/* Important Notice - No Data Collection */}
-        <Card className="p-6 bg-success/10 border-success/30">
-          <div className="flex items-start gap-3">
-            <Shield className="w-7 h-7 text-success flex-shrink-0 mt-1" />
-            <div>
-              <h2 className="text-xl font-bold mb-3 text-success" data-testid="text-no-data-collection">
-                IMPORTANT: We DO NOT Collect Any Data
-              </h2>
-              <div className="space-y-2">
-                <p className="text-sm leading-relaxed font-semibold">
-                  This application does NOT collect, store, or track any personal data from users of any age.
-                </p>
-                <p className="text-sm leading-relaxed font-semibold">
-                  We DO NOT share any information with anyone because we do not collect any information in the first place.
-                </p>
-                <ul className="space-y-1.5 text-sm leading-relaxed mt-3">
-                  <li>✓ No automatic data collection</li>
-                  <li>✓ No cookies or tracking technologies</li>
-                  <li>✓ No database storage of user information</li>
-                  <li>✓ No analytics or advertising services</li>
-                  <li>✓ No data sharing with third parties</li>
-                  <li>✓ Safe for all ages including children</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </Card>
-
         {/* Introduction */}
         <Card className="p-6">
           <p className="text-sm leading-relaxed mb-4">
@@ -110,6 +82,34 @@ export default function Privacy() {
                   <strong>You</strong> means the individual accessing or using the Service, or the company, or other legal entity on behalf of which such individual is accessing or using the Service, as applicable.
                 </li>
               </ul>
+            </div>
+          </div>
+        </Card>
+
+        {/* Important Notice - No Data Collection */}
+        <Card className="p-6 bg-success/10 border-success/30">
+          <div className="flex items-start gap-3">
+            <Shield className="w-7 h-7 text-success flex-shrink-0 mt-1" />
+            <div>
+              <h2 className="text-xl font-bold mb-3 text-success" data-testid="text-no-data-collection">
+                IMPORTANT: We DO NOT Collect Any Data
+              </h2>
+              <div className="space-y-2">
+                <p className="text-sm leading-relaxed font-semibold">
+                  This application does NOT collect, store, or track any personal data from users of any age.
+                </p>
+                <p className="text-sm leading-relaxed font-semibold">
+                  We DO NOT share any information with anyone because we do not collect any information in the first place.
+                </p>
+                <ul className="space-y-1.5 text-sm leading-relaxed mt-3">
+                  <li>✓ No automatic data collection</li>
+                  <li>✓ No cookies or tracking technologies</li>
+                  <li>✓ No database storage of user information</li>
+                  <li>✓ No analytics or advertising services</li>
+                  <li>✓ No data sharing with third parties</li>
+                  <li>✓ Safe for all ages including children</li>
+                </ul>
+              </div>
             </div>
           </div>
         </Card>

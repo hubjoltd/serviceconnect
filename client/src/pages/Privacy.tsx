@@ -19,6 +19,34 @@ export default function Privacy() {
       </div>
 
       <div className="max-w-3xl mx-auto px-4 py-6 space-y-6">
+        {/* Important Notice - No Data Collection */}
+        <Card className="p-6 bg-success/10 border-success/30">
+          <div className="flex items-start gap-3">
+            <Shield className="w-7 h-7 text-success flex-shrink-0 mt-1" />
+            <div>
+              <h2 className="text-xl font-bold mb-3 text-success" data-testid="text-no-data-collection">
+                IMPORTANT: We DO NOT Collect Any Data
+              </h2>
+              <div className="space-y-2">
+                <p className="text-sm leading-relaxed font-semibold">
+                  This application does NOT collect, store, or track any personal data from users of any age.
+                </p>
+                <p className="text-sm leading-relaxed font-semibold">
+                  We DO NOT share any information with anyone because we do not collect any information in the first place.
+                </p>
+                <ul className="space-y-1.5 text-sm leading-relaxed mt-3">
+                  <li>✓ No automatic data collection</li>
+                  <li>✓ No cookies or tracking technologies</li>
+                  <li>✓ No database storage of user information</li>
+                  <li>✓ No analytics or advertising services</li>
+                  <li>✓ No data sharing with third parties</li>
+                  <li>✓ Safe for all ages including children</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </Card>
+
         {/* Introduction */}
         <Card className="p-6">
           <p className="text-sm leading-relaxed mb-4">
@@ -91,6 +119,24 @@ export default function Privacy() {
           <div className="flex items-start gap-3 mb-4">
             <FileText className="w-5 h-5 text-primary flex-shrink-0 mt-1" />
             <h2 className="text-xl font-semibold">Collecting and Using Your Personal Data</h2>
+          </div>
+
+          {/* No Data Collection Notice */}
+          <div className="bg-success/10 border border-success/30 rounded-lg p-4 mb-5">
+            <div className="flex items-start gap-2">
+              <Shield className="w-5 h-5 text-success flex-shrink-0 mt-0.5" />
+              <div>
+                <p className="text-sm font-bold mb-2 text-success" data-testid="text-no-data-collection-info">
+                  NO DATA COLLECTION POLICY
+                </p>
+                <p className="text-sm leading-relaxed font-semibold mb-2">
+                  This application does NOT collect any personal data from users.
+                </p>
+                <p className="text-sm leading-relaxed">
+                  We DO NOT share any information with anyone because we do not collect any information. The information described in the sections below is part of the standard privacy policy template, but please note that our application does not actually collect this data.
+                </p>
+              </div>
+            </div>
           </div>
 
           <div className="space-y-5">
@@ -270,11 +316,21 @@ export default function Privacy() {
         </Card>
 
         {/* Children's Privacy */}
-        <Card className="p-6">
+        <Card className="p-6 bg-success/5 border-success/20">
           <div className="flex items-start gap-3 mb-3">
-            <Users className="w-5 h-5 text-primary flex-shrink-0 mt-1" />
+            <Users className="w-5 h-5 text-success flex-shrink-0 mt-1" />
             <h2 className="text-xl font-semibold">Children's Privacy</h2>
           </div>
+          
+          <div className="bg-success/10 p-4 rounded-lg mb-4">
+            <p className="text-sm font-bold mb-2" data-testid="text-children-no-data">
+              NO DATA COLLECTION FROM CHILDREN
+            </p>
+            <p className="text-sm leading-relaxed">
+              This application does NOT collect, store, or track ANY personal information from children under the age of 13 (or any other age). We do not collect data from children or adults.
+            </p>
+          </div>
+
           <p className="text-sm text-muted-foreground leading-relaxed mb-3">
             Our Service does not address anyone under the age of 13. We do not knowingly collect personally identifiable information from anyone under the age of 13. If You are a parent or guardian and You are aware that Your child has provided Us with Personal Data, please contact Us. If We become aware that We have collected Personal Data from anyone under the age of 13 without verification of parental consent, We take steps to remove that information from Our servers.
           </p>

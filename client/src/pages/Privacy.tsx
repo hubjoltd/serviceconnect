@@ -1,5 +1,5 @@
 import { Card } from "@/components/ui/card";
-import { Shield, Lock, Eye, Server, Mail, FileText, UserX } from "lucide-react";
+import { Shield, FileText, Scale, Lock, Users, Link as LinkIcon, Mail } from "lucide-react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 
@@ -8,260 +8,321 @@ export default function Privacy() {
     <div className="pb-20 bg-background">
       {/* Header */}
       <div className="border-b border-border bg-gradient-to-b from-primary/5 to-background">
-        <div className="max-w-2xl mx-auto px-4 py-6">
+        <div className="max-w-3xl mx-auto px-4 py-6">
           <h1 className="text-2xl font-bold mb-1" data-testid="text-page-title">
             Privacy Policy
           </h1>
           <p className="text-sm text-muted-foreground">
-            Last updated: January 2024
+            Last updated: October 29, 2025
           </p>
         </div>
       </div>
 
-      <div className="max-w-2xl mx-auto px-4 py-6">
-        {/* No Data Collection Notice */}
-        <Card className="p-6 mb-6 bg-success/10 border-success/30">
-          <div className="flex items-start gap-3">
-            <Shield className="w-7 h-7 text-success flex-shrink-0 mt-1" />
-            <div>
-              <h2 className="text-xl font-bold mb-2 text-success">No Data Collection Policy</h2>
-              <p className="text-sm leading-relaxed font-medium mb-3">
-                This application does NOT collect, store, or track any personal data from users 
-                of any age, including children.
-              </p>
-              <ul className="space-y-1.5 text-sm leading-relaxed">
-                <li>✓ No automatic data collection</li>
-                <li>✓ No cookies or tracking</li>
-                <li>✓ No database storage</li>
-                <li>✓ No analytics or advertising</li>
-                <li>✓ Safe for all ages including children</li>
-              </ul>
-            </div>
-          </div>
-        </Card>
-
+      <div className="max-w-3xl mx-auto px-4 py-6 space-y-6">
         {/* Introduction */}
-        <Card className="p-6 mb-6 bg-primary/5 border-primary/20">
-          <div className="flex items-start gap-3 mb-3">
-            <Shield className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
-            <div>
-              <h2 className="text-lg font-semibold mb-2">Your Privacy Matters</h2>
-              <p className="text-sm leading-relaxed text-muted-foreground">
-                This Privacy Policy explains how Professional Services ("we", "us", or "our") 
-                handles information in our mobile application. We are committed to protecting 
-                your privacy and being transparent about our practices.
-              </p>
-            </div>
-          </div>
+        <Card className="p-6">
+          <p className="text-sm leading-relaxed mb-4">
+            This Privacy Policy describes Our policies and procedures on the collection, use and disclosure of Your information when You use the Service and tells You about Your privacy rights and how the law protects You.
+          </p>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            We use Your Personal data to provide and improve the Service. By using the Service, You agree to the collection and use of information in accordance with this Privacy Policy.
+          </p>
         </Card>
 
-        {/* Information Collection */}
-        <Card className="p-6 mb-6">
+        {/* Interpretation and Definitions */}
+        <Card className="p-6">
           <div className="flex items-start gap-3 mb-4">
-            <Eye className="w-5 h-5 text-primary flex-shrink-0 mt-1" />
-            <h2 className="text-xl font-semibold">Information We Collect</h2>
+            <Scale className="w-5 h-5 text-primary flex-shrink-0 mt-1" />
+            <h2 className="text-xl font-semibold">Interpretation and Definitions</h2>
           </div>
-          
+
           <div className="space-y-4">
-            <div className="bg-muted/30 p-4 rounded-lg">
-              <p className="text-sm font-semibold mb-2">
-                NO DATA COLLECTION: This app does not automatically collect any personal information.
-              </p>
+            <div>
+              <h3 className="font-semibold mb-2">Interpretation</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                We do not collect any information from users browsing the app. No data is collected 
-                from children or adults just by using the app.
+                The words whose initial letters are capitalized have meanings defined under the following conditions. The following definitions shall have the same meaning regardless of whether they appear in singular or in plural.
               </p>
             </div>
 
             <div>
-              <h3 className="font-medium mb-2">Voluntary Contact Enquiries Only</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed mb-2">
-                If you choose to submit an enquiry through our contact form, you voluntarily provide:
-              </p>
-              <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground ml-4">
-                <li>Your name (required)</li>
-                <li>Your email address (optional)</li>
-                <li>Your message or enquiry (required)</li>
-              </ul>
-              <p className="text-sm text-muted-foreground leading-relaxed mt-2">
-                <strong>Important:</strong> This information is NOT stored in any database. It is only 
-                used to respond to your enquiry.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="font-medium mb-2">What We DO NOT Collect</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed mb-2">
-                We do NOT collect any of the following from anyone, including children:
-              </p>
-              <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground ml-4">
-                <li>Device information or identifiers</li>
-                <li>IP addresses or location data</li>
-                <li>Usage analytics or tracking data</li>
-                <li>Cookies or similar technologies</li>
-                <li>Photos, audio, or video</li>
-                <li>Contacts or phone information</li>
-                <li>Any data automatically or in the background</li>
+              <h3 className="font-semibold mb-3">Definitions</h3>
+              <p className="text-sm text-muted-foreground mb-3">For the purposes of this Privacy Policy:</p>
+              <ul className="space-y-3">
+                <li className="text-sm leading-relaxed">
+                  <strong>Account</strong> means a unique account created for You to access our Service or parts of our Service.
+                </li>
+                <li className="text-sm leading-relaxed">
+                  <strong>Affiliate</strong> means an entity that controls, is controlled by, or is under common control with a party, where "control" means ownership of 50% or more of the shares, equity interest or other securities entitled to vote for election of directors or other managing authority.
+                </li>
+                <li className="text-sm leading-relaxed">
+                  <strong>Application</strong> refers to Suveer Consult, the software program provided by the Company.
+                </li>
+                <li className="text-sm leading-relaxed">
+                  <strong>Company</strong> (referred to as either "the Company", "We", "Us" or "Our" in this Agreement) refers to Suveera Creations, PRAKRUTHI, SUVEERA CREATIONS, B N P COMPOUND, K R EXTENSION, MG ROAD, TUMKUR, Tumakuru, Karnataka, 572101.
+                </li>
+                <li className="text-sm leading-relaxed">
+                  <strong>Country</strong> refers to: Karnataka, India
+                </li>
+                <li className="text-sm leading-relaxed">
+                  <strong>Device</strong> means any device that can access the Service such as a computer, a cell phone or a digital tablet.
+                </li>
+                <li className="text-sm leading-relaxed">
+                  <strong>Personal Data</strong> is any information that relates to an identified or identifiable individual.
+                </li>
+                <li className="text-sm leading-relaxed">
+                  <strong>Service</strong> refers to the Application.
+                </li>
+                <li className="text-sm leading-relaxed">
+                  <strong>Service Provider</strong> means any natural or legal person who processes the data on behalf of the Company. It refers to third-party companies or individuals employed by the Company to facilitate the Service, to provide the Service on behalf of the Company, to perform services related to the Service or to assist the Company in analyzing how the Service is used.
+                </li>
+                <li className="text-sm leading-relaxed">
+                  <strong>Usage Data</strong> refers to data collected automatically, either generated by the use of the Service or from the Service infrastructure itself (for example, the duration of a page visit).
+                </li>
+                <li className="text-sm leading-relaxed">
+                  <strong>You</strong> means the individual accessing or using the Service, or the company, or other legal entity on behalf of which such individual is accessing or using the Service, as applicable.
+                </li>
               </ul>
             </div>
           </div>
         </Card>
 
-        {/* How We Use Information */}
-        <Card className="p-6 mb-6">
+        {/* Collecting and Using Your Personal Data */}
+        <Card className="p-6">
           <div className="flex items-start gap-3 mb-4">
             <FileText className="w-5 h-5 text-primary flex-shrink-0 mt-1" />
-            <h2 className="text-xl font-semibold">How We Use Your Information</h2>
+            <h2 className="text-xl font-semibold">Collecting and Using Your Personal Data</h2>
           </div>
-          
-          <p className="text-sm text-muted-foreground leading-relaxed mb-3">
-            The information you provide through enquiry forms is used solely to:
-          </p>
-          <ul className="list-disc list-inside space-y-2 text-sm text-muted-foreground ml-4">
-            <li>Respond to your enquiry or request</li>
-            <li>Provide the professional services you're interested in</li>
-            <li>Communicate with you about our services</li>
-          </ul>
-          <p className="text-sm text-muted-foreground leading-relaxed mt-3">
-            We will never sell, rent, or share your information with third parties for 
-            marketing purposes.
-          </p>
+
+          <div className="space-y-5">
+            <div>
+              <h3 className="font-semibold text-lg mb-3">Types of Data Collected</h3>
+              
+              <div className="space-y-4">
+                <div>
+                  <h4 className="font-medium mb-2">Personal Data</h4>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-2">
+                    While using Our Service, We may ask You to provide Us with certain personally identifiable information that can be used to contact or identify You. Personally identifiable information may include, but is not limited to:
+                  </p>
+                  <ul className="list-disc list-inside text-sm text-muted-foreground ml-4">
+                    <li>Usage Data</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h4 className="font-medium mb-2">Usage Data</h4>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                    Usage Data is collected automatically when using the Service.
+                  </p>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                    Usage Data may include information such as Your Device's Internet Protocol address (e.g. IP address), browser type, browser version, the pages of our Service that You visit, the time and date of Your visit, the time spent on those pages, unique device identifiers and other diagnostic data.
+                  </p>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                    When You access the Service by or through a mobile device, We may collect certain information automatically, including, but not limited to, the type of mobile device You use, Your mobile device's unique ID, the IP address of Your mobile device, Your mobile operating system, the type of mobile Internet browser You use, unique device identifiers and other diagnostic data.
+                  </p>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    We may also collect information that Your browser sends whenever You visit Our Service or when You access the Service by or through a mobile device.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="font-semibold text-lg mb-3">Use of Your Personal Data</h3>
+              <p className="text-sm text-muted-foreground mb-3">The Company may use Personal Data for the following purposes:</p>
+              <ul className="space-y-2">
+                <li className="text-sm leading-relaxed">
+                  <strong>To provide and maintain our Service</strong>, including to monitor the usage of our Service.
+                </li>
+                <li className="text-sm leading-relaxed">
+                  <strong>To manage Your Account:</strong> to manage Your registration as a user of the Service. The Personal Data You provide can give You access to different functionalities of the Service that are available to You as a registered user.
+                </li>
+                <li className="text-sm leading-relaxed">
+                  <strong>For the performance of a contract:</strong> the development, compliance and undertaking of the purchase contract for the products, items or services You have purchased or of any other contract with Us through the Service.
+                </li>
+                <li className="text-sm leading-relaxed">
+                  <strong>To contact You:</strong> To contact You by email, telephone calls, SMS, or other equivalent forms of electronic communication, such as a mobile application's push notifications regarding updates or informative communications related to the functionalities, products or contracted services, including the security updates, when necessary or reasonable for their implementation.
+                </li>
+                <li className="text-sm leading-relaxed">
+                  <strong>To provide You</strong> with news, special offers, and general information about other goods, services and events which We offer that are similar to those that you have already purchased or inquired about unless You have opted not to receive such information.
+                </li>
+                <li className="text-sm leading-relaxed">
+                  <strong>To manage Your requests:</strong> To attend and manage Your requests to Us.
+                </li>
+                <li className="text-sm leading-relaxed">
+                  <strong>For business transfers:</strong> We may use Your information to evaluate or conduct a merger, divestiture, restructuring, reorganization, dissolution, or other sale or transfer of some or all of Our assets, whether as a going concern or as part of bankruptcy, liquidation, or similar proceeding, in which Personal Data held by Us about our Service users is among the assets transferred.
+                </li>
+                <li className="text-sm leading-relaxed">
+                  <strong>For other purposes:</strong> We may use Your information for other purposes, such as data analysis, identifying usage trends, determining the effectiveness of our promotional campaigns and to evaluate and improve our Service, products, services, marketing and your experience.
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <p className="text-sm text-muted-foreground mb-3">We may share Your personal information in the following situations:</p>
+              <ul className="space-y-2">
+                <li className="text-sm leading-relaxed">
+                  <strong>With Service Providers:</strong> We may share Your personal information with Service Providers to monitor and analyze the use of our Service, to contact You.
+                </li>
+                <li className="text-sm leading-relaxed">
+                  <strong>For business transfers:</strong> We may share or transfer Your personal information in connection with, or during negotiations of, any merger, sale of Company assets, financing, or acquisition of all or a portion of Our business to another company.
+                </li>
+                <li className="text-sm leading-relaxed">
+                  <strong>With Affiliates:</strong> We may share Your information with Our affiliates, in which case we will require those affiliates to honor this Privacy Policy. Affiliates include Our parent company and any other subsidiaries, joint venture partners or other companies that We control or that are under common control with Us.
+                </li>
+                <li className="text-sm leading-relaxed">
+                  <strong>With business partners:</strong> We may share Your information with Our business partners to offer You certain products, services or promotions.
+                </li>
+                <li className="text-sm leading-relaxed">
+                  <strong>With other users:</strong> when You share personal information or otherwise interact in the public areas with other users, such information may be viewed by all users and may be publicly distributed outside.
+                </li>
+                <li className="text-sm leading-relaxed">
+                  <strong>With Your consent:</strong> We may disclose Your personal information for any other purpose with Your consent.
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="font-semibold text-lg mb-3">Retention of Your Personal Data</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                The Company will retain Your Personal Data only for as long as is necessary for the purposes set out in this Privacy Policy. We will retain and use Your Personal Data to the extent necessary to comply with our legal obligations (for example, if we are required to retain your data to comply with applicable laws), resolve disputes, and enforce our legal agreements and policies.
+              </p>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                The Company will also retain Usage Data for internal analysis purposes. Usage Data is generally retained for a shorter period of time, except when this data is used to strengthen the security or to improve the functionality of Our Service, or We are legally obligated to retain this data for longer periods.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="font-semibold text-lg mb-3">Transfer of Your Personal Data</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                Your information, including Personal Data, is processed at the Company's operating offices and in any other places where the parties involved in the processing are located. It means that this information may be transferred to — and maintained on — computers located outside of Your state, province, country or other governmental jurisdiction where the data protection laws may differ from those from Your jurisdiction.
+              </p>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                Your consent to this Privacy Policy followed by Your submission of such information represents Your agreement to that transfer.
+              </p>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                The Company will take all steps reasonably necessary to ensure that Your data is treated securely and in accordance with this Privacy Policy and no transfer of Your Personal Data will take place to an organization or a country unless there are adequate controls in place including the security of Your data and other personal information.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="font-semibold text-lg mb-3">Delete Your Personal Data</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                You have the right to delete or request that We assist in deleting the Personal Data that We have collected about You.
+              </p>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                Our Service may give You the ability to delete certain information about You from within the Service.
+              </p>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                You may update, amend, or delete Your information at any time by signing in to Your Account, if you have one, and visiting the account settings section that allows you to manage Your personal information. You may also contact Us to request access to, correct, or delete any personal information that You have provided to Us.
+              </p>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                Please note, however, that We may need to retain certain information when we have a legal obligation or lawful basis to do so.
+              </p>
+            </div>
+          </div>
         </Card>
 
-        {/* Data Storage */}
-        <Card className="p-6 mb-6">
-          <div className="flex items-start gap-3 mb-4">
-            <Server className="w-5 h-5 text-primary flex-shrink-0 mt-1" />
-            <h2 className="text-xl font-semibold">Data Storage and Security</h2>
-          </div>
-          
-          <div className="space-y-3">
-            <div>
-              <h3 className="font-medium mb-2">No Database Storage</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                This application does NOT store any user data in databases. When you submit 
-                an enquiry, it is processed immediately and not retained in our systems.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="font-medium mb-2">Email Communication</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                Enquiries are sent directly via email. Your information is only retained in 
-                our email system as part of our normal business correspondence and is kept 
-                confidential.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="font-medium mb-2">Security Measures</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                We implement appropriate technical and organizational measures to protect 
-                your information during transmission. All data sent through the app uses 
-                secure HTTPS connections.
-              </p>
-            </div>
-          </div>
-        </Card>
-
-        {/* Third-Party Services */}
-        <Card className="p-6 mb-6">
+        {/* Disclosure of Personal Data */}
+        <Card className="p-6">
           <div className="flex items-start gap-3 mb-4">
             <Lock className="w-5 h-5 text-primary flex-shrink-0 mt-1" />
-            <h2 className="text-xl font-semibold">Third-Party Services</h2>
+            <h2 className="text-xl font-semibold">Disclosure of Your Personal Data</h2>
           </div>
-          
-          <p className="text-sm text-muted-foreground leading-relaxed">
-            This application does not integrate with any third-party analytics, advertising, 
-            or tracking services. We do not use cookies, tracking pixels, or similar 
-            technologies to monitor your activity.
-          </p>
+
+          <div className="space-y-4">
+            <div>
+              <h3 className="font-semibold mb-2">Business Transactions</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                If the Company is involved in a merger, acquisition or asset sale, Your Personal Data may be transferred. We will provide notice before Your Personal Data is transferred and becomes subject to a different Privacy Policy.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="font-semibold mb-2">Law enforcement</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                Under certain circumstances, the Company may be required to disclose Your Personal Data if required to do so by law or in response to valid requests by public authorities (e.g. a court or a government agency).
+              </p>
+            </div>
+
+            <div>
+              <h3 className="font-semibold mb-2">Other legal requirements</h3>
+              <p className="text-sm text-muted-foreground mb-2">The Company may disclose Your Personal Data in the good faith belief that such action is necessary to:</p>
+              <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground ml-4">
+                <li>Comply with a legal obligation</li>
+                <li>Protect and defend the rights or property of the Company</li>
+                <li>Prevent or investigate possible wrongdoing in connection with the Service</li>
+                <li>Protect the personal safety of Users of the Service or the public</li>
+                <li>Protect against legal liability</li>
+              </ul>
+            </div>
+          </div>
         </Card>
 
-        {/* Your Rights */}
-        <Card className="p-6 mb-6">
-          <h2 className="text-xl font-semibold mb-4">Your Rights</h2>
-          
-          <p className="text-sm text-muted-foreground leading-relaxed mb-3">
-            You have the right to:
+        {/* Security */}
+        <Card className="p-6">
+          <div className="flex items-start gap-3 mb-3">
+            <Shield className="w-5 h-5 text-primary flex-shrink-0 mt-1" />
+            <h2 className="text-xl font-semibold">Security of Your Personal Data</h2>
+          </div>
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            The security of Your Personal Data is important to Us, but remember that no method of transmission over the Internet, or method of electronic storage is 100% secure. While We strive to use commercially reasonable means to protect Your Personal Data, We cannot guarantee its absolute security.
           </p>
-          <ul className="list-disc list-inside space-y-2 text-sm text-muted-foreground ml-4">
-            <li>Request information about what data we hold about you</li>
-            <li>Request deletion of your information from our email records</li>
-            <li>Withdraw consent for us to contact you at any time</li>
-            <li>File a complaint with relevant data protection authorities</li>
-          </ul>
         </Card>
 
         {/* Children's Privacy */}
-        <Card className="p-6 mb-6 bg-success/5 border-success/20">
+        <Card className="p-6">
           <div className="flex items-start gap-3 mb-3">
-            <Shield className="w-6 h-6 text-success flex-shrink-0 mt-1" />
+            <Users className="w-5 h-5 text-primary flex-shrink-0 mt-1" />
             <h2 className="text-xl font-semibold">Children's Privacy</h2>
           </div>
-          
-          <div className="space-y-3">
-            <div className="bg-success/10 p-4 rounded-lg">
-              <p className="text-sm font-bold mb-2">
-                NO DATA COLLECTION FROM CHILDREN
-              </p>
-              <p className="text-sm leading-relaxed">
-                This application does NOT collect, store, or track ANY personal information from 
-                children under the age of 13 (or any other age). The app does not collect data 
-                from children or adults.
-              </p>
-            </div>
-
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Our services are intended for adults seeking professional services. While the app 
-              is safe for all ages to browse, we do not direct any services to children under 18.
-            </p>
-
-            <div className="space-y-2">
-              <p className="text-sm font-medium">Child Safety Commitment:</p>
-              <ul className="list-disc list-inside space-y-1.5 text-sm text-muted-foreground ml-4">
-                <li>No automatic data collection from anyone, including children</li>
-                <li>No tracking, cookies, or analytics that would collect child information</li>
-                <li>No database storage of any user information including children's data</li>
-                <li>No third-party services that could collect information from children</li>
-                <li>No advertising or behavioral tracking</li>
-                <li>Contact form is intended for adults only - we do not knowingly accept enquiries from children</li>
-              </ul>
-            </div>
-
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              If you believe we have inadvertently received information from a child under 13, 
-              please contact us immediately and we will delete it from our email records.
-            </p>
-          </div>
-        </Card>
-
-        {/* Changes to Policy */}
-        <Card className="p-6 mb-6">
-          <h2 className="text-xl font-semibold mb-3">Changes to This Policy</h2>
-          
+          <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+            Our Service does not address anyone under the age of 13. We do not knowingly collect personally identifiable information from anyone under the age of 13. If You are a parent or guardian and You are aware that Your child has provided Us with Personal Data, please contact Us. If We become aware that We have collected Personal Data from anyone under the age of 13 without verification of parental consent, We take steps to remove that information from Our servers.
+          </p>
           <p className="text-sm text-muted-foreground leading-relaxed">
-            We may update this Privacy Policy from time to time. Any changes will be posted 
-            in this application with an updated "Last updated" date. We encourage you to 
-            review this policy periodically.
+            If We need to rely on consent as a legal basis for processing Your information and Your country requires consent from a parent, We may require Your parent's consent before We collect and use that information.
           </p>
         </Card>
 
-        {/* Contact Information */}
-        <Card className="p-6 mb-6 bg-accent/30">
+        {/* Links to Other Websites */}
+        <Card className="p-6">
+          <div className="flex items-start gap-3 mb-3">
+            <LinkIcon className="w-5 h-5 text-primary flex-shrink-0 mt-1" />
+            <h2 className="text-xl font-semibold">Links to Other Websites</h2>
+          </div>
+          <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+            Our Service may contain links to other websites that are not operated by Us. If You click on a third party link, You will be directed to that third party's site. We strongly advise You to review the Privacy Policy of every site You visit.
+          </p>
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            We have no control over and assume no responsibility for the content, privacy policies or practices of any third party sites or services.
+          </p>
+        </Card>
+
+        {/* Changes to Privacy Policy */}
+        <Card className="p-6">
+          <h2 className="text-xl font-semibold mb-3">Changes to this Privacy Policy</h2>
+          <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+            We may update Our Privacy Policy from time to time. We will notify You of any changes by posting the new Privacy Policy on this page.
+          </p>
+          <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+            We will let You know via email and/or a prominent notice on Our Service, prior to the change becoming effective and update the "Last updated" date at the top of this Privacy Policy.
+          </p>
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            You are advised to review this Privacy Policy periodically for any changes. Changes to this Privacy Policy are effective when they are posted on this page.
+          </p>
+        </Card>
+
+        {/* Contact Us */}
+        <Card className="p-6 bg-accent/30">
           <div className="flex items-start gap-3 mb-3">
             <Mail className="w-5 h-5 text-primary flex-shrink-0 mt-1" />
             <div>
               <h2 className="text-xl font-semibold mb-2">Contact Us</h2>
-              <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-                If you have any questions or concerns about this Privacy Policy or our data 
-                practices, please contact us:
+              <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                If you have any questions about this Privacy Policy, You can contact us:
               </p>
-              <Link href="/contact">
-                <Button variant="default" data-testid="button-contact-privacy">
-                  Contact Us
-                </Button>
-              </Link>
+              <p className="text-sm font-medium">
+                By email: <a href="mailto:Suveeramarketing2025@gmail.com" className="text-primary hover:underline" data-testid="link-privacy-email">Suveeramarketing2025@gmail.com</a>
+              </p>
             </div>
           </div>
         </Card>
